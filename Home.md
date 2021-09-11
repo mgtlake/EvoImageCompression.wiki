@@ -1,17 +1,12 @@
 ### Original Report
 
-#### PDF version
-http://mgtlake.com/files/EvoImageCompression%20Report.pdf
-
-#### Full Text
-
 ##### Experimental Image Compression Algorithm
 
 Matthew Lake, Joseph Garrone
 
 Marist College Ashgrove
 
-![Polgon version of MCA logo](http://mgtlake.com/files/evo_mca_logo.png)
+![Polgon version of MCA logo](https://i.imgur.com/ZC7GQHj.png)
 
 ##### Introduction
 For our project, we have investigated the area of image compression, creating an experimental image compression designed to allow lossless images to be stored in a very small file format, without the encoding-time overheads of traditional compression algorithms designed for general-purpose compression. We were inspired to undertake this investigation by our own experiences of the difficulty of sending image files in a bandwidth-friendly manner without wasting time zipping directories. Furthermore, we quickly realised that this was symptomatic of a larger problem – image and photo sharing has become something of a modern obsession, but existing lossless image formats, designed for an earlier, less connected age, are often too large to be sent across the internet. While this may seem a simple inconvenience, it not only places an increasing load on existing networking infrastructure, but also poses an ongoing and increasing problem as networks grow globally. For these reasons, we believed that image compression was an area of possibly relevant and interesting research.
@@ -24,17 +19,17 @@ Our primary objective in this project was to create a lossless image format suit
 ##### Project Design
 Our algorithm consists of three stages. Firstly, we generate a highly efficient approximation of the image and then store not the literal ARGB values of each pixel, but the difference in each channel between the approximation and the real value. In doing so, we have drawn upon the fact that images, unlike many other forms of data, may be fairly accurately approximated by a simplified representation. This fact lies at the heart of all lossy image formats, and is here used to provide a relatively small basis for the lossless compression. Our project generates this simplified representation by using a number of overlapping, coloured polygons to approximate the image. 
 
-![Genetically evolved shape-based representation](http://mgtlake.com/files/evo_figure1.png)
+![Genetically evolved shape-based representation](https://i.imgur.com/LdvtMgj.png)
 
 _Genetically evolved shape-based representation_
 
-![Genetically evolved shape-based representation](http://mgtlake.com/files/evo_figure2.png)
+![Original image (sketch of Firefox logo)](https://i.imgur.com/mGWRrll.png)
 
 _Original image (sketch of Firefox logo)_
 
 The size, colour, transparency, number and placement of these polygons is determined through a genetic algorithm that evaluates and evolves a number of possible options. This algorithm works by starting with an essentially random placement of a single polygon upon a background of the image’s average colour, then incrementally adding more polygons and mutating those that already exist by simulating random, but mostly minor, changes to their position and colour. 
 
-![Genetically evolved shape-based representation](http://mgtlake.com/files/evo_figure3.png)
+![Overview of genetic algorithm](https://i.imgur.com/I1eV0Q2.png)
 
 _Overview of genetic algorithm_
 
@@ -52,7 +47,7 @@ Upon deciding to investigate image compression, we were inspired by minimalistic
 
 However, we initially hit problems in attempting to generate the shape-based representation. Our first attempt centred on a method which stepped through all the image's pixels, placing rectangles when there was a sufficiently large difference between pixels. This rectangle would extend downwards as long as there was such a difference at the same horizontal position. This attempt was fraught with difficulties: it was far too slow, created far too many shapes, and failed to generate a semi-accurate representation on all but the most simplistic test images.
 
-![Genetically evolved shape-based representation](http://mgtlake.com/files/evo_figure4.png)
+![Manual placement versus genetic algorithm](https://i.imgur.com/ZNug7Dr.png)
 
 _Manual placement versus genetic algorithm_
 
@@ -63,13 +58,13 @@ In reflecting upon our algorithm design process, we came to the realisation that
 
 We decided upon a genetic programming algorithm that works by creating shapes, mutating them, and then testing if the mutated version is fitter than the non-mutated version. Immediately, it was obvious that this approach was much more efficient, yielding accurate results in a much shorter time. Building upon this success, we made the decision to move away from rectangles as the only shape. This restriction, which was necessary when manual control meant that only simple shapes could be used, no longer made sense when any mutation was permissible. This also resulted in significant improvements in accuracy.
 
-![Genetically evolved shape-based representation](http://mgtlake.com/files/evo_figure5.png)
+![Refining the genetic algorithm](https://i.imgur.com/8lD7YEg.png)
 
 _Refining the genetic algorithm_
 
 Reflecting upon our method as an evolutionary algorithm, it became apparent that we were not taking full advantage of the competitive nature of evolutionary simulations. Though we modelled competition between parents and children, we did not make use of competition and inter-breeding in a larger population. We attempted to rectify this by creating ten different possible solutions, which after mutation, were compared to each other. The least fit individual was deleted, and replaced with a composite of the two fittest individuals. Immediately, however, it was obvious that the added computational load of comparing all the individuals after every iterations was causing great reductions in the algorithm's performance.
 
-![Genetically evolved shape-based representation](http://mgtlake.com/files/evo_figure6.png)
+![Introducing competing populations to the genetic algorithm](https://i.imgur.com/p7Ujqbb.png)
 
 _Introducing competing populations to the genetic algorithm_
 
@@ -79,7 +74,7 @@ A further development of our genetic algorithm was implemented in allowing the n
 
 Once we had effectively produced a shape-based representation and a small difference array, it came to our attention that there was a significant degree of repetition within the difference array. Taking advantage of this, we decided to replace all repeated difference values with a reference to the original, saving a lot of space.
 
-![Genetically evolved shape-based representation](http://mgtlake.com/files/evo_figure7.png)
+![Relative size before and after references](https://i.imgur.com/rgvc3AN.png)
 
 _Relative size before and after references_
 
@@ -87,7 +82,7 @@ We initially sought to achieve this by having every pixel search the entire imag
 
 Having done so and achieved reasonable performance, we turned our attention to the possibility of utilising multi-threading. Since each of the chunks requires no interaction with the others, we thought that this process was a perfect case for multi-threading. Firstly, we tried to implement multithreading using the basic, somewhat outdated thread class. Surprisingly, we experience little improvement over the single-threaded version.
 
-![Genetically evolved shape-based representation](http://mgtlake.com/files/evo_figure8.png)
+![Comparison of multi-threading approaches](https://i.imgur.com/GisoMh2.png)
 
 _Comparison of multi-threading approaches_
 
